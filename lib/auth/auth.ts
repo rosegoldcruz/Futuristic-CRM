@@ -1,12 +1,11 @@
 import type { NextAuthOptions } from "next-auth";
-import ZitadelProvider from "next-auth/providers/zitadel";
-import type { OAuthUserConfig } from "next-auth/providers/oauth";
-import type { ZitadelProfile } from "next-auth/providers/zitadel";
+import KeycloakProvider from "next-auth/providers/keycloak";
 
 function isRequiredEnvConfigured(): boolean {
   return Boolean(
-    process.env.ZITADEL_ISSUER &&
-    process.env.ZITADEL_CLIENT_ID &&
+    process.env.KEYCLOAK_ISSUER &&
+    process.env.KEYCLOAK_CLIENT_ID &&
+    process.env.KEYCLOAK_CLIENT_SECRET &&
     process.env.AUTH_SECRET
   );
 }
@@ -18,18 +17,11 @@ export function getAuthOptions(): NextAuthOptions {
     secret: process.env.AUTH_SECRET,
     providers: configured
       ? [
-          ZitadelProvider({
-            issuer: process.env.ZITADEL_ISSUER!,
-            clientId: process.env.ZITADEL_CLIENT_ID!,
-            client: {
-              token_endpoint_auth_method: "none",
-            },
-            authorization: {
-              params: {
-                scope: "openid email profile roles",
-              },
-            },
-          } as OAuthUserConfig<ZitadelProfile>),
+          KeycloakProvider({
+            issuer: process.env.KEYCLOAK_ISSUER!,
+            clientId: process.env.KEYCLOAK_CLIENT_ID!,
+            clientSecret: process.env.KEYCLOAK_CLIENT_SECRET!,
+          }),
         ]
       : [],
     callbacks: {
@@ -38,9 +30,9 @@ export function getAuthOptions(): NextAuthOptions {
           token.email = user.email.toLowerCase();
         }
         if (account?.providerAccountId) {
-          token.zitadelUserId = account.providerAccountId;
+          token.keycloakUserId = account.providerAccountId;
         } else if (typeof token.sub === "string") {
-          token.zitadelUserId = token.sub;
+          token.keycloakUserId = token.sub;
         }
         return token;
       },
@@ -48,8 +40,8 @@ export function getAuthOptions(): NextAuthOptions {
         if (session.user && typeof token.email === "string") {
           session.user.email = token.email;
         }
-        if (session.user && typeof token.zitadelUserId === "string") {
-          session.user.id = token.zitadelUserId;
+        if (session.user && typeof token.keycloakUserId === "string") {
+          session.user.id = token.keycloakUserId;
         }
         return session;
       },

@@ -46,21 +46,21 @@ export async function GET(request: NextRequest) {
   const { token, cookieValue } = createCsrfToken(secret);
   const callbackUrl = getSafeCallbackUrl(request);
   const origin = getRequestOrigin(request);
-  const action = "/api/auth/signin/zitadel";
+  const action = "/api/auth/signin/keycloak";
 
   const html = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Redirecting to Zitadel</title>
+    <title>Redirecting to Keycloak</title>
   </head>
   <body style="background:#0a0a0f;color:#e0e0e0;font-family:monospace;display:grid;min-height:100vh;place-items:center;">
     <form id="signin" action="${action}" method="post">
       <input type="hidden" name="csrfToken" value="${escapeHtml(token)}" />
       <input type="hidden" name="callbackUrl" value="${escapeHtml(callbackUrl)}" />
       <button type="submit" style="border:1px solid #00f0ff;background:#00f0ff;color:#0a0a0f;padding:12px 16px;font-weight:700;text-transform:uppercase;">
-        Continue to Zitadel
+        Continue to Keycloak
       </button>
     </form>
     <script>document.getElementById('signin').submit();</script>

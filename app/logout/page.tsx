@@ -13,7 +13,7 @@ export default function LogoutPage() {
             Sign Out
           </h1>
           <p className="text-sm leading-6 text-textSecondary">
-            End the current Zitadel session for this browser.
+            End the current Keycloak session for this browser.
           </p>
         </div>
         <LogoutPanel />

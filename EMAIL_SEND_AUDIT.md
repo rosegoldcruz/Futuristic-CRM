@@ -30,7 +30,7 @@ There were no existing migration files. This build adds a Prisma migration direc
 
 ## Auth/session approach
 
-Routes use the existing `requireActiveUser()` guard from `lib/auth/access.ts`, backed by NextAuth/Zitadel configuration in `lib/auth/auth.ts`.
+Routes use the existing `requireActiveUser()` guard from `lib/auth/access.ts`, backed by NextAuth/Keycloak configuration in `lib/auth/auth.ts`.
 
 ## Layout/navigation approach
 

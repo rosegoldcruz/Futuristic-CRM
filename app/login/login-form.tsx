@@ -3,7 +3,7 @@ import { LogIn } from "lucide-react";
 
 export function LoginForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string }) {
   const safeCallbackUrl = callbackUrl.startsWith("/") && !callbackUrl.startsWith("//") ? callbackUrl : "/dashboard";
-  const signInUrl = `/api/auth/zitadel?callbackUrl=${encodeURIComponent(safeCallbackUrl)}`;
+  const signInUrl = `/api/auth/keycloak?callbackUrl=${encodeURIComponent(safeCallbackUrl)}`;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-bgDarkest px-6 text-textPrimary">
@@ -16,7 +16,7 @@ export function LoginForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string
             Sign In
           </h1>
           <p className="text-sm leading-6 text-textSecondary">
-            Use Zitadel to access protected Vulpine Command Center routes.
+            Use Keycloak to access protected Vulpine Command Center routes.
           </p>
         </div>
 
@@ -26,7 +26,7 @@ export function LoginForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string
             className="inline-flex items-center gap-2 border border-cyber-cyan bg-cyber-cyan px-4 py-2 text-xs font-bold uppercase tracking-wider text-bgDarkest shadow-cyberMd transition hover:bg-transparent hover:text-cyber-cyan"
           >
             <LogIn className="h-4 w-4" />
-            Sign in with Zitadel
+            Sign in with Keycloak
           </a>
 
           <Link

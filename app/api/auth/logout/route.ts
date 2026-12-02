@@ -51,7 +51,7 @@ async function getEndSessionEndpoint(issuer: string): Promise<string> {
     // Local session clearing still happens if discovery is temporarily unavailable.
   }
 
-  return `${issuer}/oidc/v1/end_session`;
+  return `${issuer}/protocol/openid-connect/logout`;
 }
 
 function clearAuthCookies(request: NextRequest, response: NextResponse) {
@@ -77,8 +77,8 @@ function clearAuthCookies(request: NextRequest, response: NextResponse) {
 }
 
 async function logout(request: NextRequest) {
-  const issuer = normalizeBaseUrl(requireEnv("ZITADEL_ISSUER"));
-  const clientId = requireEnv("ZITADEL_CLIENT_ID");
+  const issuer = normalizeBaseUrl(requireEnv("KEYCLOAK_ISSUER"));
+  const clientId = requireEnv("KEYCLOAK_CLIENT_ID");
   const appBaseUrl = normalizeBaseUrl(requireEnv("APP_BASE_URL"));
   const endSessionEndpoint = await getEndSessionEndpoint(issuer);
 

@@ -8,7 +8,7 @@ const ADMIN_ROLES: UserRole[] = ["OWNER", "ADMIN"];
 
 export type AppUser = Pick<
   User,
-  "id" | "email" | "name" | "role" | "status" | "zitadelUserId"
+  "id" | "email" | "name" | "role" | "status" | "keycloakUserId"
 >;
 
 const APP_USER_SELECT = {
@@ -17,21 +17,21 @@ const APP_USER_SELECT = {
   name: true,
   role: true,
   status: true,
-  zitadelUserId: true,
+  keycloakUserId: true,
 } as const;
 
 export async function getCurrentAppUser(): Promise<AppUser | null> {
   const session = await getServerSession(getAuthOptions());
   const email = session?.user?.email?.toLowerCase();
-  const zitadelUserId = session?.user?.id;
+  const keycloakUserId = session?.user?.id;
 
-  if (!email && !zitadelUserId) {
+  if (!email && !keycloakUserId) {
     return null;
   }
 
   try {
     return await getPrisma().user.findUnique({
-      where: email ? { email } : { zitadelUserId },
+      where: email ? { email } : { keycloakUserId },
       select: APP_USER_SELECT,
     });
   } catch {
